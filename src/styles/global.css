@@ -1,38 +1,29 @@
-/* ==========================================================
-   Cores e tamanhos
-   Os tamanhos ficam todos aqui, em variáveis. Para a tela do
-   notebook, do tablet ou do celular, só os valores mudam (veja
-   os blocos @media no final do arquivo).
-   ========================================================== */
 :root {
-    --cor-vermelha-principal: rgb(151, 44, 44);
-    --cor-azul-principal: rgb(8, 8, 106);
-    --cor-azul-secundaria: #14678c;
-    --cor-dourada: #d8a85f;
-    --cor-fundo: #faf8f2;
-    --cor-fundo-footer: whitesmoke;
+    --cor-azul-principal: #0a4f7d;
+    --cor-azul-secundaria: #0a7a8f;
+    --cor-vermelha-principal: #b8322a;
+    --cor-dourada: #f2c230;
+    --cor-fundo: #eef6e4;
+    --cor-fundo-footer: #eef6e4;
+    --cor-verde: #3fae29;
+    --cor-verde-escuro: #1f4a3c;
+    --cor-rosa: #f4b6c9;
     --cor-branca: #ffffff;
-    --cor-texto: #444444;
-    --cor-borda: #e8e1d8;
-    --cor-borda-cinza: #d9d2c8;
+    --cor-texto: #2e403a;
+    --cor-borda: #cfe0c3;
+    --cor-borda-cinza: #c3d3bd;
+    --cor-dourada-clara: #fff3c4;
+    --cor-texto-claro: #f2f8ea;
 
-    
-
-    /* ---- Tela de PC (padrão) ---- */
-
-    /* Letras: início */
-    --fs-eyebrow-inicio: 0.9rem;
+        --fs-eyebrow-inicio: 0.9rem;
     --fs-h1-inicio: clamp(4rem, 8vw, 7rem);
 
-    /* Letras: bloco com imagem e botões */
-    --fs-hero-texto: 1.15rem;
+        --fs-hero-texto: 1.15rem;
 
-    /* Letras: "Conheça o projeto" */
-    --fs-sobre-eyebrow: 10rem;
+        --fs-sobre-eyebrow: 1rem;
     --fs-sobre-h2: 2.4rem;
   
 
-    /* Larguras e alturas */
     --largura-pagina: 1100px;
     --largura-sobre: 1200px;
     --largura-sobre-texto: 560px;
@@ -44,25 +35,21 @@
   --largura-texto: 800px;
   --altura-viewer: 300px;
 
-    /* Espaçamentos */
-    --espaco-topo: 80px; /* espaço para o header fixo */
+    --espaco-topo: 80px;
     --pad-lateral: 24px;
-    --pad-h2-inicio: 70px; /* vem da regra global "h2 { padding }" */
-    --pad-h2-sobre: 50px; /* idem, no título "Patrimônio que cabe..." */
+    --pad-h2-inicio: 70px;
+    --pad-h2-sobre: 50px;
     --espaco-hero: 50px;
     --gap-hero: 28px;
     --pad-sobre: 120px 40px;
     --gap-sobre: 80px;
 
-    /* Galeria na página inicial */
     --fs-galeria-home-h2: 2.4rem;
     --fs-galeria-home-h3: 1.25rem;
     --largura-galeria-home: 1280px;
     --proporcao-galeria-home: 16 / 8;
     --espaco-galeria-home: 72px;
 }
-
-/* FONTES PERSONALIZADAS */
 
 @font-face {
     font-family: 'Bauhaus 93';
@@ -104,8 +91,12 @@ p {
     padding: 10px;
 }
 
+body {
+    background: var(--cor-fundo);
+}
+
 a {
-    color: black;
+    color: var(--cor-texto);
     text-decoration: none;
 }
 
@@ -121,19 +112,19 @@ a:hover {
     text-decoration: underline;
 }
 
-/* ==========================================================
-   Início
-   ========================================================== */
+/* Início */
 #red {
-    color: var(--cor-vermelha-principal);
+    color: var(--cor-dourada);
 }
 
 .inicio {
   max-width: var(--largura-pagina);
   margin: 0 auto;
-  padding: var(--espaco-topo) var(--pad-lateral) 0;
-  /* min-height (e não height) para o título nunca ser cortado */
+  padding: var(--espaco-topo) var(--pad-lateral) 40px;
   min-height: var(--altura-inicio);
+  background: var(--cor-azul-secundaria);
+  box-shadow: 0 0 0 100vmax var(--cor-azul-secundaria);
+  clip-path: inset(0 -100vmax);
 }
 
 .inicio h2 {
@@ -144,7 +135,7 @@ a:hover {
   text-transform: uppercase;
   text-align: end;
   padding-top: 90px;
-  color: var(--cor-azul-secundaria);
+  color: var(--cor-dourada-clara);
 }
 
 .inicio h1 {
@@ -152,14 +143,12 @@ a:hover {
   font-weight: 400;
   line-height: 0.9;
   font-size: var(--fs-h1-inicio);
-  color: var(--cor-azul-principal);
+  color: var(--cor-branca);
   transition: font-size 0.1s linear;
   padding-top: 60px;
 }
 
-/* ==========================================================
-   Imagem e botões
-   ========================================================== */
+/* Imagem e botões */
 .hero {
   max-width: var(--largura-pagina);
   margin: var(--espaco-hero) auto;
@@ -187,14 +176,14 @@ a:hover {
 .linha-decorativa {
   width: 95px;
   height: 1px;
-  background-color: #d6b77a;
+  background-color: var(--cor-dourada);
   margin-bottom: 22px;
 }
 
 .hero-conteudo p {
   font-size: var(--fs-hero-texto);
   line-height: 1.55;
-  color: #586775;
+  color: var(--cor-texto);
   margin: 0 0 28px 0;
 }
 
@@ -204,11 +193,9 @@ a:hover {
   gap: 12px;
 }
 
-/* ==========================================================
-   Conheça o projeto
-   ========================================================== */
+/* Conheça o projeto */
 .sobre-projeto {
-  background-color: white;
+  background-color: var(--cor-verde-escuro);
   padding: var(--pad-sobre);
 }
 
@@ -230,7 +217,7 @@ a:hover {
 .sobre-texto h3 {
   margin-bottom: 22px;
 
-  color: var(--cor-azul-secundaria);
+  color: var(--cor-dourada-clara);
 
   font-size: 20px;
   font-weight: 500;
@@ -243,7 +230,7 @@ a:hover {
   margin-bottom: 25px;
   padding: var(--pad-h2-sobre);
   font-family: 'Abadi Extra Light', sans-serif;
-  color: var(--cor-azul-principal);
+  color: var(--cor-branca);
   font-size: var(--fs-sobre-h2);
   line-height: 1.05;
   font-weight: 200;
@@ -253,7 +240,7 @@ a:hover {
 .sobre-texto p {
   margin-bottom: 30px;
 
-  color: var(--cor-texto);
+  color: var(--cor-texto-claro);
 
   font-size: 20px;
   line-height: 1.65;
@@ -277,15 +264,9 @@ a:hover {
   object-fit: cover;
 }
 
-#viewer-lustre {
-  width: 75%;
-  height: var(--altura-viewer) !important;
-  --poster-color: transparent;
-  --progress-bar-color: var(--cor-dourada);
-}
-
 .galeria-home {
   padding: var(--espaco-galeria-home) var(--pad-lateral);
+  background: var(--cor-branca);
 }
 
 .galeria-home h2 {
@@ -339,10 +320,7 @@ a:hover {
   margin-top: 32px;
 }
 
-/* ==========================================================
-   Notebook (telas até 1600px de largura)
-   Cobre a maioria dos notebooks, como 1536, 1440 e 1366 px.
-   ========================================================== */
+/* Notebook (telas até 1600px de largura) */
 @media (max-width: 1600px) {
   :root {
     --fs-eyebrow-inicio: 0.75rem;
@@ -373,9 +351,7 @@ a:hover {
   }
 }
 
-/* ==========================================================
-   Notebook menor (telas até 1366px de largura)
-   ========================================================== */
+/* Notebook menor (telas até 1366px de largura) */
 @media (max-width: 1366px) {
   :root {
     --fs-eyebrow-inicio: 0.72rem;
@@ -405,10 +381,7 @@ a:hover {
   }
 }
 
-/* ==========================================================
-   Tablet (telas até 900px de largura)
-   Hero e "Conheça o projeto" passam para uma coluna só.
-   ========================================================== */
+/* Tablet (telas até 900px de largura) */
 @media (max-width: 900px) {
   :root {
     --fs-h1-inicio: clamp(2.6rem, 8vw, 3.6rem);
@@ -441,10 +414,7 @@ a:hover {
   }
 }
 
-/* ==========================================================
-   Celular (telas até 650px de largura)
-   Vem por último para valer sobre os blocos acima.
-   ========================================================== */
+/* Celular (telas até 650px de largura) */
 @media (max-width: 650px) {
   :root {
     --fs-eyebrow-inicio: 0.75rem;

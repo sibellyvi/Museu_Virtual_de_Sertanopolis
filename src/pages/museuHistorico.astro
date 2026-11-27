@@ -9,13 +9,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 const linhaDoTempo = [
   {
-  data: "1992",
-  titulo: "Inauguração",
-  texto:
-    "Criação do Museu Histórico de Sertanópolis, dedicado a reunir e preservar objetos e registros ligados à história do município e de sua comunidade.",
-  imagem: `${base}/imagens/jornal-de-1992.jpg`,
-  alt: "Folha de Londrina anunciando a inauguração do museu histórico de Sertanópolis",
-  legenda: "Folha de Londrina em 1992 anunciando a inauguração do museu histórico de Sertanópolis",
+    data: "1992",
+    titulo: "Inauguração",
+    texto:
+      "Criação do Museu Histórico de Sertanópolis, dedicado a reunir e preservar objetos e registros ligados à história do município e de sua comunidade.",
+    imagem: `${base}/imagens/jornal-de-1992.jpg`,
+    alt: "Folha de Londrina anunciando a inauguração do museu histórico de Sertanópolis",
+    legenda: "Folha de Londrina em 1992 anunciando a inauguração do museu histórico de Sertanópolis",
   },
   {
     data: "2009",
@@ -49,63 +49,78 @@ const linhaDoTempo = [
 <body>
   <Header />
 
-  <main class="pagina-museu">
-    <section class="apresentacao">
-      <span class="eyebrow">Museu Histórico, Cultural e Científico</span>
-      <h1>“Ivaldo Totti” — MHC²IT</h1>
-      <p class="intro">
-        O museu reúne peças históricas, culturais e científicas relacionadas à
-        trajetória de Sertanópolis e de sua comunidade. Esta página apresenta a
-        história da instituição e reserva espaço para documentos e registros que
-        forem sendo reunidos pelo projeto.
-      </p>
-    </section>
-
-    <figure class="figura-museu">
+  <main>
+    <figure class="hero-pintura">
       <img
-        src={`${base}/imagens/ImagemMuseu.jpg`}
-        alt="Imagem do Museu em 2006"
-        class="imagem-museu"
-      />
-      <figcaption>Imagem do Museu em 2006</figcaption>
-    </figure>
-
-    <figure class="figura-museu figura-revista">
-      <img
-        src={`${base}/imagens/revista.jpg`}
-        alt="Folha de Londrina anunciando a inauguração do museu histórico de Sertanópolis"
-        class="imagem-museu"
+        src={`${base}/imagens/pintura.jpeg`}
+        alt="Pintura de J. Caldeirão com vitórias-régias verdes de bordas vermelhas sobre água azul-turquesa e uma flor rosa"
       />
       <figcaption>
-        História do museu
+        Pintura de J. Caldeirão, artista de Sertanópolis, que inspira a
+        identidade visual do museu
       </figcaption>
     </figure>
 
-    <section class="linha-do-tempo" aria-labelledby="titulo-linha-do-tempo">
-      <h2 id="titulo-linha-do-tempo">Linha do tempo</h2>
+    <section class="faixa faixa-azul">
+      <div class="conteudo">
+        <div class="apresentacao">
+          <span class="eyebrow">Museu Histórico, Cultural e Científico</span>
+          <h1>“Ivaldo Totti” — MHC²IT</h1>
+          <p class="intro">
+            O museu reúne peças históricas, culturais e científicas relacionadas
+            à trajetória de Sertanópolis e de sua comunidade. Esta página
+            apresenta a história da instituição e reserva espaço para
+            documentos e registros que forem sendo reunidos pelo projeto.
+          </p>
+        </div>
 
-      <ol class="eventos">
-        {
-          linhaDoTempo.map((evento) => (
-            <li class="evento">
-              <span class="evento-data">{evento.data}</span>
-              <h3>{evento.titulo}</h3>
-              <p>{evento.texto}</p>
+        <figure class="figura-museu">
+          <img
+            src={`${base}/imagens/ImagemMuseu.jpg`}
+            alt="Imagem do Museu em 2006"
+            class="imagem-museu"
+          />
+          <figcaption>Imagem do Museu em 2006</figcaption>
+        </figure>
 
-              {evento.imagem && (
-                <figure class="figura-museu figura-revista">
-                  <img
-                    src={evento.imagem}
-                    alt={evento.alt}
-                    class="imagem-museu"
-                  />
-                  <figcaption>{evento.legenda}</figcaption>
-                </figure>
-              )}
-            </li>
-          ))
-        }
-      </ol>
+        <figure class="figura-museu figura-revista">
+          <img
+            src={`${base}/imagens/revista.jpg`}
+            alt="Folha de Londrina anunciando a inauguração do museu histórico de Sertanópolis"
+            class="imagem-museu"
+          />
+          <figcaption>História do museu</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="faixa faixa-clara linha-do-tempo" aria-labelledby="titulo-linha-do-tempo">
+      <div class="conteudo conteudo-linha">
+        <h2 id="titulo-linha-do-tempo">Linha do tempo</h2>
+
+        <ol class="eventos">
+          {
+            linhaDoTempo.map((evento) => (
+              <li class="evento">
+                <span class="evento-data">{evento.data}</span>
+                <h3>{evento.titulo}</h3>
+                <p>{evento.texto}</p>
+
+                {evento.imagem && (
+                  <figure class="figura-museu figura-revista">
+                    <img
+                      src={evento.imagem}
+                      alt={evento.alt}
+                      class="imagem-museu"
+                    />
+                    <figcaption>{evento.legenda}</figcaption>
+                  </figure>
+                )}
+              </li>
+            ))
+          }
+        </ol>
+      </div>
     </section>
   </main>
 

@@ -1,29 +1,39 @@
-/* ==========================================================
-   Cores e tamanhos
-   Os tamanhos ficam todos aqui, em variáveis. Para a tela do
-   notebook, do tablet ou do celular, só os valores mudam (veja
-   os blocos @media no final do arquivo).
-   ========================================================== */
 :root {
-  --cor-vermelha-principal: rgb(151, 44, 44);
-  --cor-azul-principal: rgb(8, 8, 106);
-  --cor-azul-secundaria: #14678c;
-  --cor-dourada: #d8a85f;
-  --cor-fundo: whitesmoke;
-  --cor-fundo-footer: whitesmoke;
+  /* Água: azul profundo (títulos, fundos escuros) e turquesa (rótulos, links, bordas dos botões) */
+  --cor-azul-principal: #0a4f7d;
+  --cor-azul-secundaria: #0a7a8f;
+
+  /* Borda das folhas: vermelho (botões principais, destaques) */
+  --cor-vermelha-principal: #b8322a;
+
+  /* Amarelo das pontas da borda das folhas (filetes, hover, setas) */
+  --cor-dourada: #f2c230;
+
+  /* Folhas: fundos suaves, e o verde-escuro da sombra das folhas */
+  --cor-fundo: #eef6e4;
+  --cor-fundo-footer: #eef6e4;
+  --cor-verde: #3fae29;
+  --cor-verde-escuro: #1f4a3c;
+
+  /* Flor */
+  --cor-rosa: #f4b6c9;
+
   --cor-branca: #ffffff;
-  --cor-texto: #444444;
-  --cor-borda: #e8e1d8;
-  --cor-borda-cinza: #d9d2c8;
+  --cor-texto: #2e403a;
+  --cor-borda: #cfe0c3;
+  --cor-borda-cinza: #c3d3bd;
 
-  /* Seção 1 (fundo azul) */
-  --cor-dourada-clara: #f6e3b8;
-  /* rótulo pequeno sobre o azul */
-  --cor-texto-claro: #f2efe8;
-  /* parágrafos sobre o azul */
+  /* Seção 1 (fundo turquesa) */
+  --cor-dourada-clara: #fff3c4;
+  /* rótulo pequeno sobre o turquesa */
+  --cor-texto-claro: #f2f8ea;
+  /* parágrafos sobre o turquesa */
 
-  /* Seção 2 (fundo claro, como era antes) */
-  --cor-fundo-secao-acervo: #ffffff;
+  /* Seção 2 (fundo verde-claro, o das folhas) */
+  --cor-fundo-secao-acervo: var(--cor-fundo);
+
+  /* Texto de apoio (descrições, placeholder) */
+  --cor-texto-suave: #4f625a;
 
   /* ---- Tela de PC (padrão) ---- */
 
@@ -175,7 +185,6 @@ p {
   height: var(--altura-viewer) !important;
   --poster-color: transparent;
   --progress-bar-color: var(--cor-dourada);
-  ;
 }
 
 /* Área que centraliza o botão de realidade aumentada */
@@ -210,7 +219,7 @@ p {
 }
 
 .busca-acervo:focus-within {
-  border-bottom-color: var(--cor-dourada);
+  border-bottom-color: var(--cor-azul-secundaria);
 }
 
 .busca-acervo input {
@@ -223,7 +232,7 @@ p {
 }
 
 .busca-acervo input::placeholder {
-  color: #6b6b6b;
+  color: var(--cor-texto-suave);
 }
 
 .chips {
@@ -260,7 +269,7 @@ p {
 
 .card-acervo {
   background: var(--cor-branca);
-  border: 1px solid #ddd8ce;
+  border: 1px solid var(--cor-borda);
   overflow: hidden;
 
   display: flex;
@@ -271,7 +280,7 @@ p {
 
 .card-acervo:hover {
   transform: translateY(-3px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 6px 18px rgba(10, 79, 125, 0.12);
 }
 
 /* Necessário para o filtro: sem isso o display:flex vence o atributo hidden */
@@ -303,8 +312,8 @@ p {
   gap: 6px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.9);
-  color: var(--cor-azul-secundaria);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--cor-azul-principal);
   font-size: var(--fs-selo);
 }
 
@@ -338,7 +347,7 @@ p {
 .card-conteudo p {
   margin: 0;
   text-align: left;
-  color: #496070;
+  color: var(--cor-texto-suave);
   line-height: 1.5;
   font-size: var(--fs-card-texto);
 }

@@ -1,45 +1,39 @@
-/* ==========================================================
-   Cores e tamanhos
-   Os tamanhos ficam todos aqui, em variáveis. Para a tela do
-   notebook ou do celular, só os valores mudam (veja os blocos
-   @media no final do arquivo).
-   ========================================================== */
 :root {
-  --cor-vermelha-principal: rgb(151, 44, 44);
-  --cor-azul-principal: rgb(8, 8, 106);
-  --cor-azul-secundaria: #14678c;
-  --cor-dourada: #d8a85f;
-  --cor-fundo: whitesmoke;
-  --cor-fundo-pagina: #f9f6ef;
+  --cor-azul-principal: #0a4f7d;
+  --cor-azul-secundaria: #0a7a8f;
+  --cor-vermelha-principal: #b8322a;
+  --cor-dourada: #f2c230;
+  --cor-fundo: #eef6e4;
+  --cor-fundo-footer: #eef6e4;
+  --cor-verde: #3fae29;
+  --cor-verde-escuro: #1f4a3c;
+  --cor-rosa: #f4b6c9;
   --cor-branca: #ffffff;
-  --cor-texto: #444444;
-  --cor-borda: #e8e1d8;
-  --cor-borda-cinza: #d9d2c8;
+  --cor-texto: #2e403a;
+  --cor-borda: #cfe0c3;
+  --cor-borda-cinza: #c3d3bd;
+  --cor-dourada-clara: #fff3c4;
+  --cor-texto-claro: #f2f8ea;
 
-  /* ---- Tela de PC (padrão) ---- */
+  --fs-eyebrow: 1.2rem;
+  --fs-h1: clamp(2.8rem, 7vw, 5rem);
+  --fs-intro: 1.5rem;
+  --fs-legenda: 1.15rem;
+  --fs-h2: clamp(2.4rem, 5vw, 3.4rem);
+  --fs-evento-data: 1.1rem;
+  --fs-evento-titulo: clamp(1.8rem, 4vw, 2.4rem);
+  --fs-evento-texto: 1.4rem;
 
-  /* Letras */
-  --fs-eyebrow: 1.3rem;
-  --fs-h1: clamp(2.4rem, 7vw, 4.2rem);
-  --fs-intro: 1.3rem;
-  --fs-legenda: 1rem;
-  --fs-h2: clamp(2rem, 5vw, 2.8rem);
-  --fs-evento-data: 0.95rem;
-  --fs-evento-titulo: clamp(1.5rem, 4vw, 1.9rem);
-  --fs-evento-texto: 1.15rem;
+  --largura-pagina: 1100px;
+  --largura-intro: 860px;
+  --largura-museu: 700px;
+  --largura-revista: 480px;
+  --largura-linha-tempo: 900px;
 
-  /* Larguras */
-  --largura-pagina: 1000px;
-  --largura-intro: 760px;
-  --largura-museu: 600px;
-  --largura-revista: 420px;
-  --largura-linha-tempo: 820px;
-
-  /* Espaçamentos */
-  --espaco-topo: 120px; /* espaço para o header fixo; reduza se usar position: sticky */
+  --altura-pintura: min(88vh, 940px);
   --espaco-figura: 56px;
   --espaco-secao: 96px;
-  --espaco-evento: 52px;
+  --espaco-evento: 56px;
 }
 
 * {
@@ -49,64 +43,96 @@
 }
 
 body {
-  background-color: #9a0000;
+  background-color: var(--cor-fundo);
 }
 
 @font-face {
-    font-family: 'Bauhaus 93';
-    src: url('/Museu_Virtual_de_Sertanopolis/fonts/bauhaus-93.woff') format('woff');
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
+  font-family: 'Bauhaus 93';
+  src: url('/Museu_Virtual_de_Sertanopolis/fonts/bauhaus-93.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: 'Abadi Extra Light';
-    src: url('/Museu_Virtual_de_Sertanopolis/fonts/abadi-extra-light.woff2') format('woff2');
-    font-weight: 200;
-    font-style: normal;
-    font-display: swap;
+  font-family: 'Abadi Extra Light';
+  src: url('/Museu_Virtual_de_Sertanopolis/fonts/abadi-extra-light.woff2') format('woff2');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
 }
+
 h1 {
-    font-family: 'Bauhaus 93', sans-serif;
-    font-weight: normal;
+  font-family: 'Bauhaus 93', sans-serif;
+  font-weight: normal;
 }
 
-h2{
-    font-family: 'Abadi Extra Light', sans-serif;
-    font-weight: bold;
+h2 {
+  font-family: 'Abadi Extra Light', sans-serif;
+  font-weight: bold;
 }
 
 h3,
 h4,
 a,
 p,
-figcaption, 
-a {
-    font-family: 'Abadi Extra Light', sans-serif;
-    font-weight: 200;
+figcaption {
+  font-family: 'Abadi Extra Light', sans-serif;
+  font-weight: 200;
 }
 
-.pagina-museu {
+/* Pintura principal */
+.hero-pintura img {
+  display: block;
+  width: 100%;
+  height: var(--altura-pintura);
+  object-fit: cover;
+  object-position: center 85%;
+}
+
+.hero-pintura figcaption {
+  padding: 16px 24px;
+  background: var(--cor-verde-escuro);
+  font-size: var(--fs-legenda);
+  text-align: center;
+  color: var(--cor-texto-claro);
+}
+
+/* Faixas de cor */
+.faixa {
+  padding: var(--espaco-secao) 0;
+}
+
+.faixa-azul {
+  background: var(--cor-azul-principal);
+}
+
+.faixa-clara {
+  background: var(--cor-branca);
+}
+
+.conteudo {
   max-width: var(--largura-pagina);
   margin: 0 auto;
-  padding: var(--espaco-topo) 24px 90px;
+  padding: 0 24px;
 }
 
-/* ==========================================================
-   Apresentação
-   ========================================================== */
+.conteudo-linha {
+  max-width: var(--largura-linha-tempo);
+}
+
+/* Apresentação */
 .apresentacao {
   text-align: center;
 }
 
 .eyebrow {
   display: block;
+  padding: 10px;
   font-size: var(--fs-eyebrow);
   letter-spacing: 4px;
   text-transform: uppercase;
-  color: #f0d6a0;
-  padding: 10px;
+  color: var(--cor-dourada-clara);
 }
 
 .apresentacao h1 {
@@ -114,15 +140,14 @@ a {
   font-size: var(--fs-h1);
   font-weight: 500;
   line-height: 1.1;
-  color: #ffffff;
+  color: var(--cor-branca);
 }
 
-/* Linha curta embaixo do título */
 .apresentacao h1::after {
   content: "";
   display: block;
   width: 72px;
-  height: 2px;
+  height: 3px;
   margin: 24px auto 0;
   background: var(--cor-dourada);
 }
@@ -131,13 +156,11 @@ a {
   max-width: var(--largura-intro);
   margin: 32px auto 0;
   font-size: var(--fs-intro);
-  line-height: 1.75;
-  color: #f7efe3;
+  line-height: 1.7;
+  color: var(--cor-texto-claro);
 }
 
-/* ==========================================================
-   Imagens
-   ========================================================== */
+/* Imagens */
 .figura-museu {
   margin: var(--espaco-figura) auto 0;
   max-width: var(--largura-museu);
@@ -147,43 +170,34 @@ a {
   display: block;
   width: 100%;
   height: auto;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
 }
 
 .figura-museu figcaption {
   margin-top: 18px;
-  text-align: center;
   font-size: var(--fs-legenda);
   line-height: 1.5;
-  color: #f3e6cf;
+  text-align: center;
+  color: var(--cor-texto-claro);
 }
 
-/* Segunda imagem (recorte de jornal), um pouco menor e centralizada */
 .figura-revista {
   max-width: var(--largura-revista);
 }
 
-/* ==========================================================
-   Linha do tempo
-   ========================================================== */
-.linha-do-tempo {
-  max-width: var(--largura-linha-tempo);
-  margin: var(--espaco-secao) auto 0;
-}
-
+/* Linha do tempo */
 .linha-do-tempo h2 {
-  margin-bottom: 40px;
+  margin-bottom: 44px;
   font-size: var(--fs-h2);
-  font-weight: 500;
   line-height: 1.15;
-  color: #ffffff;
+  color: var(--cor-azul-principal);
 }
 
 .eventos {
-  --recuo: 36px; /* distância entre a linha vertical e o texto */
+  --recuo: 40px;
   list-style: none;
   padding-left: var(--recuo);
-  border-left: 2px solid rgba(255, 255, 255, 0.35);
+  border-left: 3px solid var(--cor-azul-secundaria);
 }
 
 .evento {
@@ -195,147 +209,125 @@ a {
   padding-bottom: 0;
 }
 
-/* Bolinha dourada sobre a linha */
 .evento::before {
   content: "";
   position: absolute;
-  top: 4px;
-  left: calc(-1 * var(--recuo) - 8px);
-  width: 14px;
-  height: 14px;
+  top: 6px;
+  left: calc(-1 * var(--recuo) - 11px);
+  width: 19px;
+  height: 19px;
   border-radius: 50%;
-  background: var(--cor-dourada);
+  background: var(--cor-vermelha-principal);
 }
 
 .evento-data {
   display: block;
   font-size: var(--fs-evento-data);
+  font-weight: bold;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: #f0d6a0;
+  color: var(--cor-vermelha-principal);
 }
 
 .evento h3 {
-  margin: 10px 0 12px;
+  margin: 10px 0 14px;
   font-size: var(--fs-evento-titulo);
-  font-weight: 500;
+  font-weight: bold;
   line-height: 1.2;
-  color: #ffffff;
+  color: var(--cor-azul-principal);
 }
 
 .evento p {
-  max-width: 680px;
+  max-width: 740px;
   font-size: var(--fs-evento-texto);
-  line-height: 1.75;
-  color: #f7efe3;
+  line-height: 1.7;
+  color: var(--cor-texto);
 }
 
-/* ==========================================================
-   Notebook (telas até 1600px de largura)
-   Cobre a maioria dos notebooks, como 1536, 1440 e 1366 px.
-   ========================================================== */
+.linha-do-tempo .figura-museu figcaption {
+  color: var(--cor-texto);
+}
+
+.linha-do-tempo .imagem-museu {
+  box-shadow: 0 10px 28px rgba(10, 79, 125, 0.2);
+}
+
+/* Notebook (até 1600px) */
 @media (max-width: 1600px) {
   :root {
-    --fs-eyebrow: 0.85rem;
-    --fs-h1: clamp(2.2rem, 6vw, 3.4rem);
-    --fs-intro: 1.15rem;
-    --fs-legenda: 0.92rem;
-    --fs-h2: clamp(1.8rem, 4.5vw, 2.35rem);
-    --fs-evento-data: 0.85rem;
-    --fs-evento-titulo: clamp(1.35rem, 3.5vw, 1.6rem);
-    --fs-evento-texto: 1.02rem;
+    --fs-eyebrow: 1.05rem;
+    --fs-h1: clamp(2.6rem, 6vw, 4.2rem);
+    --fs-intro: 1.35rem;
+    --fs-legenda: 1.05rem;
+    --fs-h2: clamp(2.2rem, 4.5vw, 3rem);
+    --fs-evento-data: 1rem;
+    --fs-evento-titulo: clamp(1.7rem, 3.5vw, 2.1rem);
+    --fs-evento-texto: 1.25rem;
 
-    --largura-pagina: 920px;
-    --largura-intro: 700px;
-    --largura-museu: 540px;
-    --largura-revista: 360px;
-    --largura-linha-tempo: 740px;
+    --largura-pagina: 1000px;
+    --largura-intro: 780px;
+    --largura-museu: 620px;
+    --largura-revista: 420px;
+    --largura-linha-tempo: 820px;
 
-    --espaco-topo: 104px;
-    --espaco-figura: 44px;
+    --altura-pintura: min(82vh, 780px);
+    --espaco-figura: 46px;
     --espaco-secao: 80px;
-    --espaco-evento: 42px;
-  }
-
-  .eyebrow {
-    letter-spacing: 3px;
-  }
-
-  .apresentacao h1::after {
-    width: 60px;
-    margin-top: 20px;
-  }
-
-  .intro {
-    margin-top: 26px;
-    line-height: 1.7;
-  }
-
-  .evento p {
-    line-height: 1.7;
+    --espaco-evento: 46px;
   }
 }
 
-/* ==========================================================
-   Notebook menor (telas até 1366px de largura)
-   ========================================================== */
+/* Notebook menor (até 1366px) */
 @media (max-width: 1366px) {
   :root {
-    --fs-eyebrow: 0.8rem;
-    --fs-h1: clamp(2.2rem, 5vw, 3rem);
-    --fs-intro: 1.05rem;
-    --fs-legenda: 0.88rem;
-    --fs-h2: clamp(1.7rem, 4vw, 2.1rem);
-    --fs-evento-data: 0.8rem;
-    --fs-evento-titulo: clamp(1.3rem, 3vw, 1.45rem);
-    --fs-evento-texto: 0.97rem;
+    --fs-eyebrow: 1rem;
+    --fs-h1: clamp(2.5rem, 5vw, 3.6rem);
+    --fs-intro: 1.25rem;
+    --fs-legenda: 1rem;
+    --fs-h2: clamp(2rem, 4vw, 2.6rem);
+    --fs-evento-data: 0.95rem;
+    --fs-evento-titulo: clamp(1.6rem, 3vw, 1.9rem);
+    --fs-evento-texto: 1.15rem;
 
-    --largura-pagina: 860px;
-    --largura-intro: 660px;
-    --largura-museu: 480px;
-    --largura-revista: 320px;
-    --largura-linha-tempo: 700px;
+    --largura-pagina: 920px;
+    --largura-intro: 720px;
+    --largura-museu: 560px;
+    --largura-revista: 380px;
+    --largura-linha-tempo: 760px;
 
-    --espaco-topo: 96px;
-    --espaco-figura: 38px;
+    --altura-pintura: min(78vh, 680px);
+    --espaco-figura: 40px;
     --espaco-secao: 68px;
-    --espaco-evento: 36px;
+    --espaco-evento: 40px;
   }
 }
 
-/* ==========================================================
-   Celular (telas até 650px de largura)
-   Vem por último para valer sobre os blocos acima.
-   ========================================================== */
+/* Celular (até 650px) */
 @media (max-width: 650px) {
   :root {
-    --fs-eyebrow: 0.82rem;
-    --fs-h1: clamp(2.2rem, 9vw, 2.8rem);
-    --fs-intro: 1.12rem;
-    --fs-legenda: 0.95rem;
-    --fs-h2: 1.9rem;
-    --fs-evento-data: 0.85rem;
-    --fs-evento-titulo: 1.4rem;
-    --fs-evento-texto: 1.08rem;
+    --fs-eyebrow: 0.95rem;
+    --fs-h1: clamp(2.4rem, 10vw, 3.2rem);
+    --fs-intro: 1.25rem;
+    --fs-legenda: 1.05rem;
+    --fs-h2: 2.2rem;
+    --fs-evento-data: 1rem;
+    --fs-evento-titulo: 1.6rem;
+    --fs-evento-texto: 1.2rem;
 
     --largura-museu: 100%;
     --largura-revista: 100%;
 
-    --espaco-topo: 100px;
+    --altura-pintura: min(58vh, 480px);
     --espaco-figura: 40px;
-    --espaco-secao: 72px;
+    --espaco-secao: 56px;
     --espaco-evento: 40px;
   }
 
-  .pagina-museu {
-    padding: var(--espaco-topo) 18px 60px;
+  .conteudo {
+    padding: 0 18px;
   }
 
   .eventos {
-    --recuo: 24px;
-  }
-
-  .intro {
-    margin-top: 24px;
+    --recuo: 26px;
   }
 }
