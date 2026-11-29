@@ -3,7 +3,7 @@
     --cor-azul-secundaria: #0a7a8f;
     --cor-vermelha-principal: #b8322a;
     --cor-dourada: #f2c230;
-    --cor-fundo: #eef6e4;
+    --cor-fundo: #ffffff;
     --cor-fundo-footer: #eef6e4;
     --cor-verde: #3fae29;
     --cor-verde-escuro: #1f4a3c;
@@ -33,7 +33,7 @@
 
   --largura-grade: 1200px;
   --largura-texto: 800px;
-  --altura-viewer: 300px;
+  --altura-viewer: 400px;
 
     --espaco-topo: 80px;
     --pad-lateral: 24px;
@@ -257,10 +257,14 @@ a:hover {
   align-items: center;
 }
 
+#viewer-lustre {
+    width: 100%;
+    height: var(--altura-viewer);
+}
+
 .imagem-museu {
   display: block;
   width: 100%;
-  height: var(--altura-sobre-img);
   object-fit: cover;
 }
 

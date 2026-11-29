@@ -29,31 +29,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 <h2>Projeto de Extensão Universitária desenvolvido com o apoio do Projeto Lumen e com a parceria do departamento de cultura e turismo de Sertanópolis</h2>
 </section>
 
-<section class="hero">
-<div class="sobre-imagem">
-<img
-src={`${base}/imagens/ImagemMuseu.jpg`}
-alt="Imagem do Museu Histórico de Sertanópolis em 2006"
-class="imagem-museu"
-/>
-<figcaption>Imagem do Museu Histórico de Sertanópolis em 2006</figcaption>
-</div>
-
-<div class="hero-conteudo">
-<div class="linha-decorativa"></div>
-
-<p>
-História, memória e tecnologia em uma nova forma de preservar o
-patrimônio.
-</p>
-
-<div class="hero-botoes">
-<Botao href={`${base}/acervo3d`}>Explorar o Acervo 3D</Botao>
-<Botao href={`${base}/museuHistorico`} variante="azul">Conheça a história do Museu</Botao>
-</div>
-</div>
-</section>
-
 <section class="sobre-projeto" id="sobre-projeto">
 <div class="sobre-container">
 <div class="sobre-texto">
@@ -91,11 +66,36 @@ Para a digitalização dos objetos, são utilizadas técnicas de fotogrametria, 
 </div>
 </section>
 
+<section class="hero">
+<div class="sobre-imagem">
+<h2>Histório do museu</h2>
+<img
+src={`${base}/imagens/ImagemMuseu.jpg`}
+alt="Imagem do Museu Histórico de Sertanópolis em 2006"
+class="imagem-museu"
+/>
+<figcaption>Imagem do Museu Histórico de Sertanópolis em 2006</figcaption>
+</div>
+
+<div class="hero-conteudo">
+<div class="linha-decorativa"></div>
+
+<p>
+História, memória e tecnologia em uma nova forma de preservar o
+patrimônio.
+</p>
+
+<div class="hero-botoes">
+<Botao href={`${base}/museuHistorico`} variante="azul">Conheça a história do Museu</Botao>
+</div>
+</div>
+</section>
+
 <section class="galeria-home">
   <h2>Visite nossa galeria de fotos antigas</h2>
-  <h3>Na página de curiosidades</h3>
+  <h3></h3>
 
-  <a class="galeria-home-foto" href={`${base}/curiosidades`} aria-label="Abrir a página de curiosidades e a galeria de fotos">
+  <a class="galeria-home-foto" href={`${base}/galeriaDeFotos`} aria-label="Abrir a página de curiosidades e a galeria de fotos">
     <div class="hero-imagem">
       <img
         src={`${base}/banco-de-fotos/ar-401-paco-municipal-santo-soriani-1970.jpg`}
@@ -107,7 +107,7 @@ Para a digitalização dos objetos, são utilizadas técnicas de fotogrametria, 
   </a>
 
   <div class="galeria-home-acao">
-    <Botao href={`${base}/curiosidades`}>Ver curiosidades e fotos</Botao>
+    <Botao href={`${base}/galeriaDeFotos`}>Ver galeria de fotos</Botao>
   </div>
 </section>
 

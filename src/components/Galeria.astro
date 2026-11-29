@@ -17,8 +17,12 @@ const secoes = categorias
 
 <section class="galeria" id="galeria">
   <header class="galeria-topo">
-    <span class="galeria-rotulo">Memória visual - Sertanópolis no tempo</span>
-    <h2>Galeria de fotos antigas</h2>
+    <span class="galeria-rotulo">Memória visual</span>
+    <h2>Sertanópolis no tempo</h2>
+    <p class="galeria-intro">
+      Fotografias do banco de fotos da cidade, organizadas por assunto. Toque em
+      uma imagem para ampliar.
+    </p>
   </header>
 
   <!-- Foto principal -->
@@ -115,6 +119,17 @@ const secoes = categorias
   const codigo = document.getElementById("lightbox-codigo");
   const anterior = document.getElementById("lightbox-anterior");
   const proxima = document.getElementById("lightbox-proxima");
+
+  // Cada foto ocupa a largura da sua proporção real: nada é cortado e a linha fecha sem buracos
+  document.querySelectorAll<HTMLImageElement>(".card-foto img").forEach((img) => {
+    const definir = () => {
+      if (img.naturalWidth) {
+        img.closest<HTMLElement>(".card-foto")?.style.setProperty("--prop", String(img.naturalWidth / img.naturalHeight));
+      }
+    };
+    if (img.complete) definir();
+    else img.addEventListener("load", definir);
+  });
 
   // Todas as fotos da página, na ordem em que aparecem
   const botoes = Array.from(document.querySelectorAll<HTMLButtonElement>(".foto-botao"));

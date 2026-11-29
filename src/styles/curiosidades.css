@@ -1,49 +1,37 @@
-/* ==========================================================
-   Cores e tamanhos
-   Os tamanhos ficam todos aqui, em variáveis. Para a tela do
-   notebook, do tablet ou do celular, só os valores mudam (veja
-   os blocos @media no final do arquivo).
-   ========================================================== */
 :root {
-  --cor-vermelha-principal: rgb(151, 44, 44);
-  --cor-azul-principal: rgb(8, 8, 106);
-  --cor-azul-secundaria: #14678c;
-  --cor-dourada: #d8a85f;
-  --cor-fundo: whitesmoke;
-  --cor-fundo-pagina: white;
-  --cor-fundo-card: #fdfcf7;
+  --cor-azul-principal: #0a4f7d;
+  --cor-azul-secundaria: #0a7a8f;
+  --cor-vermelha-principal: #b8322a;
+  --cor-vermelho-escuro: #5a1410;
+  --cor-dourada: #f2c230;
+  --cor-dourada-clara: #fff3c4;
+  --cor-fundo: #eef6e4;
+  --cor-fundo-card: #f8fbf2;
+  --cor-verde: #3fae29;
+  --cor-verde-escuro: #1f4a3c;
+  --cor-rosa: #f4b6c9;
   --cor-branca: #ffffff;
-  --cor-texto: #444444;
-  --cor-borda: #e8e1d8;
-  --cor-borda-cinza: #d9d2c8;
+  --cor-texto: #2e403a;
+  --cor-texto-suave: #4f625a;
+  --cor-texto-claro: #f2f8ea;
+  --cor-borda: #cfe0c3;
 
-  /* Seção 1 (fundo vermelho, o mesmo da página do Museu Histórico) */
-  --cor-fundo-vermelho: #9a0000;
-  --cor-dourada-clara: #f0d6a0; /* rótulo pequeno sobre o vermelho */
-  --cor-texto-claro: #f7efe3; /* parágrafos sobre o vermelho */
-  --cor-vermelho-escuro: #5a0000; /* texto sobre o dourado (hover das setas) */
+  --fs-eyebrow: 1rem;
+  --fs-h1: clamp(2.6rem, 6vw, 4.2rem);
+  --fs-intro: 1.35rem;
+  --fs-rotulo: 0.9rem;
+  --fs-card-titulo: 1.6rem;
+  --fs-card-texto: 1.15rem;
 
-  /* ---- Tela de PC (padrão) ---- */
+  --largura-pagina: 1500px;
+  --largura-intro: 680px;
+  --colunas: 3;
 
-  /* Letras */
-  --fs-eyebrow: 0.75rem;
-  --fs-h1: clamp(2.2rem, 6vw, 3.5rem);
-  --fs-intro: 1.05rem;
-  --fs-rotulo: 0.7rem;
-  --fs-card-titulo: 1.4rem;
-  --fs-card-texto: 0.95rem;
-
-  /* Larguras e tamanhos */
-  --largura-pagina: 1200px;
-  --largura-intro: 560px;
-  --tam-seta: 44px;
-
-  /* Espaçamentos */
-  --espaco-topo: 110px; /* espaço para o header fixo; reduza se usar position: sticky */
-  --espaco-secao: 80px; /* respiro no fim da seção vermelha e nas pontas da galeria */
+  --espaco-topo: 190px;
+  --espaco-secao: 80px;
   --espaco-apos-topo: 56px;
-  --pad-card: 28px 26px 32px;
-  --espaco-cards: 26px;
+  --pad-card: 30px 28px 34px;
+  --espaco-cards: 24px;
 }
 
 * {
@@ -53,62 +41,61 @@
 }
 
 body {
-  background: var(--cor-branca);
+  background: var(--cor-fundo);
 }
 
 @font-face {
-    font-family: 'Bauhaus 93';
-    src: url('/Museu_Virtual_de_Sertanopolis/fonts/bauhaus-93.woff') format('woff');
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
+  font-family: 'Bauhaus 93';
+  src: url('/Museu_Virtual_de_Sertanopolis/fonts/bauhaus-93.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: 'Abadi Extra Light';
-    src: url('/Museu_Virtual_de_Sertanopolis/fonts/abadi-extra-light.woff2') format('woff2');
-    font-weight: 200;
-    font-style: normal;
-    font-display: swap;
+  font-family: 'Abadi Extra Light';
+  src: url('/Museu_Virtual_de_Sertanopolis/fonts/abadi-extra-light.woff2') format('woff2');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
 }
+
 h1 {
-    font-family: 'Bauhaus 93', sans-serif;
-    font-weight: normal;
+  font-family: 'Bauhaus 93', sans-serif;
+  font-weight: normal;
 }
 
-h2{
-    font-family: 'Abadi Extra Light', sans-serif;
-    font-weight: bold;
+h2 {
+  font-family: 'Abadi Extra Light', sans-serif;
+  font-weight: bold;
 }
 
 h3,
 h4,
 a,
 p,
-figcaption, 
-a {
-    font-family: 'Abadi Extra Light', sans-serif;
-    font-weight: 200;
+span {
+  font-family: 'Abadi Extra Light', sans-serif;
+  font-weight: 200;
 }
 
-/* Largura e margens laterais do conteúdo de cada seção */
 .conteudo {
   max-width: var(--largura-pagina);
   margin: 0 auto;
   padding: 0 24px;
 }
 
-/* ==========================================================
-   Seção 1: curiosidades (fundo vermelho)
-   ========================================================== */
-.secao-curiosidades {
-  background-color: var(--cor-fundo-vermelho);
-  padding: var(--espaco-topo) 0 var(--espaco-secao);
-  padding-top: 180px;
+@media (min-width: 901px) {
+  .conteudo {
+    padding-right: calc(var(--largura-cabecalho, 0px) - var(--desloca-cabecalho, 0px) - 24px);
+  }
 }
 
-.topo-curiosidades {
-  margin-bottom: var(--espaco-apos-topo);
+/* Topo azul */
+.secao-curiosidades {
+  padding: var(--espaco-topo) 0 var(--espaco-apos-topo);
+  background: var(--cor-azul-principal);
+  border-bottom: 8px solid var(--cor-dourada);
 }
 
 .eyebrow {
@@ -116,13 +103,12 @@ a {
   font-size: var(--fs-eyebrow);
   letter-spacing: 4px;
   text-transform: uppercase;
-  color: var(--cor-dourada-clara);
+  color: var(--cor-dourada);
 }
 
-.topo-curiosidades h1 {
-  margin: 16px 0 18px;
+.secao-curiosidades h1 {
+  margin: 16px 0 20px;
   font-size: var(--fs-h1);
-  font-weight: 500;
   line-height: 1.1;
   color: var(--cor-branca);
 }
@@ -134,78 +120,40 @@ a {
   color: var(--cor-texto-claro);
 }
 
-/* ==========================================================
-   Carrossel de cards
-   ========================================================== */
-.carrossel {
-  --por-tela: 3; /* quantos cards aparecem ao mesmo tempo */
-  --espaco: var(--espaco-cards);
+/* Cards espalhados: a altura de cada um acompanha o texto */
+.secao-cards {
+  padding: var(--espaco-secao) 0;
 }
 
-.carrossel-controles {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-bottom: 8px;
-}
-
-.carrossel-seta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--tam-seta);
-  height: var(--tam-seta);
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  border-radius: 50%;
-  background: transparent;
-  color: var(--cor-branca);
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.carrossel-seta:hover:not(:disabled) {
-  background: var(--cor-dourada);
-  border-color: var(--cor-dourada);
-  color: var(--cor-vermelho-escuro);
-}
-
-.carrossel-seta:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-
-.carrossel-seta:focus-visible,
-.carrossel-trilho:focus-visible {
-  outline: 3px solid var(--cor-dourada);
-  outline-offset: 2px;
-}
-
-.carrossel-trilho {
-  display: flex;
-  gap: var(--espaco);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none; /* Firefox */
-  /* folga em cima e embaixo para a sombra do hover não ser cortada */
-  padding: 12px 0 32px;
-}
-
-.carrossel-trilho::-webkit-scrollbar {
-  display: none; /* Chrome, Safari */
+.cards-grade {
+  column-count: var(--colunas);
+  column-gap: var(--espaco-cards);
 }
 
 .card-curiosidade {
-  flex: 0 0 calc((100% - (var(--por-tela) - 1) * var(--espaco)) / var(--por-tela));
-  scroll-snap-align: start;
+  --cor-card: var(--cor-azul-principal);
+  display: inline-block;
+  width: 100%;
+  margin: 0 0 var(--espaco-cards);
   padding: var(--pad-card);
-  background: var(--cor-fundo-card);
+  break-inside: avoid;
+  background: var(--cor-branca);
   border: 1px solid var(--cor-borda);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-top: 8px solid var(--cor-card);
+  transition: transform 0.2s ease;
+}
+
+.card-curiosidade:nth-child(5n + 2) { --cor-card: var(--cor-vermelha-principal); }
+.card-curiosidade:nth-child(5n + 3) { --cor-card: var(--cor-azul-secundaria); }
+.card-curiosidade:nth-child(5n + 4) { --cor-card: var(--cor-verde); }
+.card-curiosidade:nth-child(5n + 5) { --cor-card: var(--cor-dourada); }
+
+.card-curiosidade:nth-child(3n + 2) {
+  background: var(--cor-fundo-card);
 }
 
 .card-curiosidade:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+  transform: translateY(-4px);
 }
 
 .rotulo {
@@ -217,117 +165,65 @@ a {
 }
 
 .card-curiosidade h2 {
-  margin: 14px 0 22px;
+  margin: 12px 0 16px;
   font-size: var(--fs-card-titulo);
-  font-weight: 600;
   line-height: 1.25;
-  color: #1c2630;
+  color: var(--cor-azul-principal);
 }
 
 .card-curiosidade p {
   font-size: var(--fs-card-texto);
   line-height: 1.65;
-  color: #496070;
+  color: var(--cor-texto);
 }
 
-/* ==========================================================
-   Seção 2: galeria de fotos (fundo claro, como era antes)
-   ========================================================== */
-.secao-galeria {
-  background-color: var(--cor-fundo-pagina);
-  padding: var(--espaco-secao) 0;
-}
-
-/* O espaço de cima agora vem da própria seção */
-.secao-galeria .galeria {
-  margin-top: 0;
-}
-
-/* ==========================================================
-   Notebook (telas até 1600px de largura)
-   Cobre a maioria dos notebooks, como 1536, 1440 e 1366 px.
-   ========================================================== */
 @media (max-width: 1600px) {
   :root {
-    --fs-eyebrow: 0.7rem;
-    --fs-h1: clamp(2rem, 5vw, 3rem);
-    --fs-intro: 0.98rem;
-    --fs-rotulo: 0.66rem;
-    --fs-card-titulo: 1.25rem;
-    --fs-card-texto: 0.88rem;
-
-    --largura-pagina: 1080px;
-    --largura-intro: 520px;
-    --tam-seta: 40px;
-
-    --espaco-topo: 96px;
+    --fs-h1: clamp(2.4rem, 5vw, 3.4rem);
+    --fs-intro: 1.25rem;
+    --fs-card-titulo: 1.4rem;
+    --fs-card-texto: 1.08rem;
+    --largura-pagina: 1300px;
+    --espaco-topo: 170px;
     --espaco-secao: 64px;
-    --espaco-apos-topo: 46px;
-    --pad-card: 24px 22px 28px;
-    --espaco-cards: 22px;
+    --pad-card: 26px 24px 30px;
+    --espaco-cards: 20px;
   }
 }
 
-/* ==========================================================
-   Notebook menor (telas até 1366px de largura)
-   ========================================================== */
 @media (max-width: 1366px) {
   :root {
-    --fs-eyebrow: 0.68rem;
-    --fs-h1: clamp(2rem, 4.5vw, 2.7rem);
-    --fs-intro: 0.94rem;
-    --fs-rotulo: 0.64rem;
-    --fs-card-titulo: 1.15rem;
-    --fs-card-texto: 0.84rem;
-
-    --largura-pagina: 980px;
-    --largura-intro: 480px;
-    --tam-seta: 38px;
-
-    --espaco-topo: 88px;
+    --fs-h1: clamp(2.2rem, 4.5vw, 3rem);
+    --fs-intro: 1.15rem;
+    --fs-card-titulo: 1.3rem;
+    --fs-card-texto: 1.02rem;
+    --largura-pagina: 1150px;
+    --espaco-topo: 150px;
     --espaco-secao: 56px;
-    --espaco-apos-topo: 40px;
-    --pad-card: 20px 18px 24px;
+    --pad-card: 22px 20px 26px;
     --espaco-cards: 18px;
   }
 }
 
-/* ==========================================================
-   Tablet (telas até 1000px de largura)
-   ========================================================== */
 @media (max-width: 1000px) {
-  .carrossel {
-    --por-tela: 2;
+  :root {
+    --colunas: 2;
   }
 }
 
-/* ==========================================================
-   Celular (telas até 650px de largura)
-   Vem por último para valer sobre os blocos acima.
-   ========================================================== */
 @media (max-width: 650px) {
   :root {
-    --fs-eyebrow: 0.72rem;
-    --fs-h1: clamp(2.1rem, 9vw, 2.6rem);
-    --fs-intro: 1rem;
-    --fs-rotulo: 0.7rem;
-    --fs-card-titulo: 1.3rem;
-    --fs-card-texto: 0.95rem;
-
-    --tam-seta: 42px;
-
-    --espaco-topo: 100px;
-    --espaco-secao: 56px;
+    --colunas: 1;
+    --fs-h1: clamp(2.2rem, 10vw, 2.8rem);
+    --fs-intro: 1.15rem;
+    --fs-card-titulo: 1.4rem;
+    --fs-card-texto: 1.1rem;
+    --espaco-topo: 110px;
+    --espaco-secao: 44px;
     --espaco-apos-topo: 36px;
-    --pad-card: 24px 22px 28px;
-    --espaco-cards: 16px;
   }
 
   .conteudo {
     padding: 0 16px;
-  }
-
-  .carrossel {
-    --por-tela: 1;
   }
 }

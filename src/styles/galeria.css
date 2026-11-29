@@ -1,37 +1,110 @@
-/* ==========================================================
-   Tamanhos da galeria
-   Mesma ideia das outras páginas: só os valores mudam para
-   notebook e celular (veja os blocos @media no final).
-   ========================================================== */
 :root {
-  /* ---- Tela de PC (padrão) ---- */
-  --fs-galeria-rotulo: 0.75rem;
-  --fs-galeria-titulo: clamp(1.8rem, 5vw, 2.6rem);
-  --fs-galeria-intro: 9.9rem;
-  --fs-categoria-titulo: 1.7rem;
-  --fs-categoria-texto: 0.98rem;
-  --fs-foto-legenda: 1rem;
-  --fs-foto-codigo: 0.78rem;
-  --fs-principal-titulo: 2.2rem;
-  --fs-principal-texto: 20px;
-  --fs-lightbox-legenda: 1.1rem;
+  --cor-azul-principal: #0a4f7d;
+  --cor-azul-secundaria: #0a7a8f;
+  --cor-vermelha-principal: #b8322a;
+  --cor-vermelho-escuro: #5a1410;
+  --cor-dourada: #f2c230;
+  --cor-dourada-clara: #fff3c4;
+  --cor-fundo-footer: #eef6e4;
+  --cor-verde: #3fae29;
+  --cor-verde-escuro: #1f4a3c;
+  --cor-rosa: #f4b6c9;
+  --cor-branca: #ffffff;
+  --cor-texto: #2e403a;
+  --cor-texto-claro: #f2f8ea;
 
-  --largura-galeria-intro: 600px;
-  --largura-lightbox: 960px;
-  --altura-lightbox-img: 70vh;
-  --altura-principal: 520px;
 
-  --espaco-galeria-topo: 40px;
+  --fs-galeria-rotulo: 1rem;
+  --fs-galeria-titulo: clamp(2.4rem, 5vw, 3.6rem);
+  --fs-galeria-intro: 1.35rem;
+  --fs-categoria-titulo: 2.1rem;
+  --fs-categoria-texto: 1.15rem;
+  --fs-foto-legenda: 1.1rem;
+  --fs-foto-codigo: 0.85rem;
+  --fs-principal-titulo: 2.8rem;
+  --fs-principal-texto: 1.3rem;
+  --fs-lightbox-legenda: 1.25rem;
+
+  --largura-pagina: 1700px;
+  --largura-galeria-intro: 760px;
+  --largura-lightbox: 1000px;
+  --altura-lightbox-img: 72vh;
+  --altura-principal: min(72vh, 680px);
+  --altura-linha: 280px;
+
+  --espaco-galeria-topo: 48px;
   --espaco-categoria: 72px;
-  --gap-galeria: 22px;
-  --pad-foto-info: 14px 16px 18px;
-  --pad-principal: 40px 36px;
+  --gap-galeria: 12px;
+  --pad-principal: 44px 40px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+@font-face {
+  font-family: 'Bauhaus 93';
+  src: url('/Museu_Virtual_de_Sertanopolis/fonts/bauhaus-93.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Abadi Extra Light';
+  src: url('/Museu_Virtual_de_Sertanopolis/fonts/abadi-extra-light.woff2') format('woff2');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  background: var(--cor-branca);
+}
+
+h1 {
+  font-family: 'Bauhaus 93', sans-serif;
+  font-weight: normal;
+}
+
+h2,
+h3 {
+  font-family: 'Abadi Extra Light', sans-serif;
+  font-weight: bold;
+}
+
+h4,
+a,
+p,
+figcaption {
+  font-family: 'Abadi Extra Light', sans-serif;
+  font-weight: 200;
+}
+
+.conteudo {
+  max-width: var(--largura-pagina);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* No PC, deixa livre o espaço do cabeçalho lateral */
+@media (min-width: 901px) {
+  .conteudo {
+    padding-right: calc(var(--largura-cabecalho, 0px) - var(--desloca-cabecalho, 0px) - 24px);
+  }
+}
+
+.secao-galeria {
+  padding-bottom: var(--espaco-categoria);
 }
 
 .galeria {
-  margin-top: 96px;
+  padding-top: 64px;
 }
 
+/* Topo */
 .galeria-topo {
   margin-bottom: var(--espaco-galeria-topo);
   text-align: center;
@@ -47,58 +120,64 @@
 
 .galeria-topo h2 {
   margin: 14px 0 0;
-  font-family: 'Abadi Extra Light', sans-serif;
   font-size: var(--fs-galeria-titulo);
-  font-weight: bold;
-  line-height: 1.15;
+  line-height: 1.1;
   color: var(--cor-azul-principal);
 }
 
 .galeria-topo h2::after {
   content: "";
   display: block;
-  width: 56px;
-  height: 2px;
-  margin: 18px auto 0;
+  width: 72px;
+  height: 3px;
+  margin: 20px auto 0;
+  background: var(--cor-dourada);
 }
 
 .galeria-intro {
   max-width: var(--largura-galeria-intro);
-  margin: 20px auto 0;
-  padding: 0;
+  margin: 22px auto 0;
   font-size: var(--fs-galeria-intro);
   line-height: 1.6;
-  color: #496070;
+  color: var(--cor-texto);
 }
 
-/* ==========================================================
-   Foto principal (grande, no topo)
-   ========================================================== */
+/* Foto principal */
 .foto-principal {
   display: grid;
-  grid-template-columns: 1.8fr 1fr;
-  background: var(--cor-vermelho-escuro);
+  grid-template-columns: 2fr 1fr;
+  background: var(--cor-azul-principal);
 }
 
 .foto-principal .foto-botao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   height: var(--altura-principal);
-  aspect-ratio: auto;
+  background: var(--cor-verde-escuro);
+}
+
+.foto-principal .foto-botao img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
 }
 
 .principal-info {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 14px;
+  gap: 16px;
   padding: var(--pad-principal);
-  border-left: 3px solid var(--cor-dourada);
+  border-left: 4px solid var(--cor-dourada);
 }
 
 .principal-rotulo {
   font-size: var(--fs-galeria-rotulo);
   letter-spacing: 4px;
   text-transform: uppercase;
-  color: var(--cor-dourada-clara, #f6e3b8);
+  color: var(--cor-dourada-clara);
 }
 
 .principal-titulo {
@@ -110,103 +189,99 @@
 }
 
 .principal-texto {
-  font-size: 18px;
+  font-size: var(--fs-principal-texto);
   line-height: 1.6;
-  color: var(--cor-texto-claro, #f2efe8);
+  color: var(--cor-texto-claro);
 }
 
 .principal-info .foto-codigo {
-  color: var(--cor-dourada-clara, #f6e3b8);
+  color: var(--cor-dourada-clara);
 }
 
-/* ==========================================================
-   Atalhos das categorias
-   ========================================================== */
+/* Atalhos das categorias */
 .galeria-nav {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 12px 14px;
-  margin-top: 48px;
+  gap: 14px 16px;
+  margin: 56px 0 var(--espaco-categoria);
 }
 
-/* ==========================================================
-   Categorias
-   ========================================================== */
+/* Categorias: faixas de cor alternadas, de ponta a ponta */
 .categoria {
-  margin-top: var(--espaco-categoria);
-  scroll-margin-top: 24px;
+  margin-top: 0;
+  padding: var(--espaco-categoria) 0;
+  background: var(--cor-branca);
+  box-shadow: 0 0 0 100vmax var(--cor-branca);
+  clip-path: inset(0 -100vmax);
 }
 
-.categoria-topo {
-  margin-bottom: 26px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--cor-borda-cinza);
+.categoria:nth-of-type(even) {
+  box-shadow: 0 0 0 100vmax var(--cor-fundo-card);
 }
 
-.categoria-topo h3 {
-  font-family: 'Abadi Extra Light', sans-serif;
-  font-size: var(--fs-categoria-titulo);
-  font-weight: bold;
-  line-height: 1.2;
-  text-align: left;
+.categoria:nth-of-type(odd) .categoria-topo h3 {
   color: var(--cor-azul-principal);
 }
 
-.categoria-topo p {
-  margin: 6px 0 0;
-  padding: 0;
-  font-size: var(--fs-categoria-texto);
-  text-align: left;
-  color: #6b6b6b;
+.categoria:nth-of-type(even) .categoria-topo h3 {
+  color: var(--cor-vermelha-principal);
 }
 
-/* Grade: no PC são 3 colunas; a foto em destaque ocupa 2 colunas e 2 linhas */
+.categoria-topo {
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--cor-dourada);
+}
+
+.categoria-topo h3 {
+  font-size: var(--fs-categoria-titulo);
+  line-height: 1.2;
+  text-align: left;
+}
+
+.categoria-topo p {
+  margin-top: 8px;
+  font-size: var(--fs-categoria-texto);
+  text-align: left;
+  color: var(--cor-texto);
+}
+
+/* Fotos inteiras, sem corte: a largura de cada card segue a proporção da foto */
 .galeria-grade {
-  display: grid;
-  grid-template-columns: repeat(var(--colunas, 3), minmax(0, 1fr));
-  grid-auto-flow: dense;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
   gap: var(--gap-galeria);
 }
 
 .card-foto {
-  display: flex;
-  flex-direction: column;
-  background: var(--cor-fundo-card);
-  overflow: hidden;
+  --prop: 1.4;
+  flex: calc(var(--prop) * 100) 1 calc(var(--prop) * var(--altura-linha));
+  min-width: 0;
+  max-width: calc(var(--prop) * var(--altura-linha) * 2);
 }
 
 .card-destaque {
-  grid-column: span 2;
-  grid-row: span 2;
+  flex-basis: calc(var(--prop) * var(--altura-linha) * 1.25);
+  max-width: calc(var(--prop) * var(--altura-linha) * 2.4);
 }
 
 .foto-botao {
   display: block;
-  position: relative;
   width: 100%;
   padding: 0;
   border: none;
-  background: #e9e3d6;
+  background: var(--cor-borda);
   cursor: zoom-in;
-  aspect-ratio: 4 / 3;
   overflow: hidden;
-}
-
-/* A foto em destaque estica para preencher a altura das duas linhas */
-.card-destaque .foto-botao {
-  flex: 1;
-  aspect-ratio: auto;
-  min-height: 260px;
 }
 
 .foto-botao img {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 35%;
-  transition: transform 0.4s ease;
+  height: auto;
+  transition: transform 0.5s ease;
 }
 
 .foto-botao:hover img {
@@ -214,15 +289,15 @@
 }
 
 .foto-botao:focus-visible {
-  outline: 3px solid var(--cor-dourada);
-  outline-offset: -3px;
+  outline: 4px solid var(--cor-dourada);
+  outline-offset: -4px;
 }
 
 .foto-info {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: var(--pad-foto-info);
+  gap: 2px;
+  padding: 8px 2px 0;
 }
 
 .foto-legenda {
@@ -230,18 +305,16 @@
   font-size: var(--fs-foto-legenda);
   font-weight: bold;
   line-height: 1.3;
-  color: #1c2630;
+  color: var(--cor-azul-principal);
 }
 
 .foto-codigo {
   font-size: var(--fs-foto-codigo);
   letter-spacing: 1px;
-  color: #6b7c88;
+  color: var(--cor-texto);
 }
 
-/* ==========================================================
-   Foto ampliada
-   ========================================================== */
+/* Foto ampliada */
 .lightbox {
   width: min(var(--largura-lightbox), 94vw);
   max-height: 94vh;
@@ -253,7 +326,7 @@
 }
 
 .lightbox::backdrop {
-  background: rgba(15, 20, 25, 0.85);
+  background: rgba(10, 40, 60, 0.88);
 }
 
 .lightbox-conteudo {
@@ -267,35 +340,35 @@
   width: 100%;
   max-height: var(--altura-lightbox-img);
   object-fit: contain;
-  background: #1c2630;
+  background: var(--cor-verde-escuro);
 }
 
 .lightbox-conteudo p {
   margin-top: 14px;
-  padding: 0;
   font-family: 'Abadi Extra Light', sans-serif;
   font-size: var(--fs-lightbox-legenda);
   font-weight: bold;
   text-align: center;
-  color: #1c2630;
+  color: var(--cor-azul-principal);
 }
 
 .lightbox-conteudo .foto-codigo {
   display: block;
   margin-top: 4px;
+  color: var(--cor-texto);
 }
 
 .lightbox-fechar {
   position: absolute;
   top: 24px;
   right: 24px;
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
   border: none;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.92);
-  color: #1c2630;
-  font-size: 1.6rem;
+  color: var(--cor-azul-principal);
+  font-size: 1.7rem;
   line-height: 1;
   cursor: pointer;
 }
@@ -312,13 +385,13 @@
 }
 
 .lightbox-seta {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border: 1px solid var(--cor-borda-cinza);
   border-radius: 50%;
   background: transparent;
   color: var(--cor-azul-principal);
-  font-size: 1.6rem;
+  font-size: 1.7rem;
   line-height: 1;
   cursor: pointer;
 }
@@ -328,86 +401,58 @@
   border-color: var(--cor-dourada);
 }
 
-/* ==========================================================
-   Notebook (telas até 1600px de largura)
-   ========================================================== */
+/* Notebook (até 1600px) */
 @media (max-width: 1600px) {
   :root {
-    --fs-galeria-rotulo: 0.7rem;
-    --fs-galeria-titulo: clamp(1.6rem, 4vw, 2.2rem);
-    --fs-galeria-intro: 0.95rem;
-    --fs-categoria-titulo: 1.5rem;
-    --fs-categoria-texto: 0.92rem;
-    --fs-foto-legenda: 0.95rem;
-    --fs-foto-codigo: 0.74rem;
-    --fs-principal-titulo: 1.9rem;
-    --fs-principal-texto: 1rem;
-    --fs-lightbox-legenda: 1rem;
+    --fs-galeria-rotulo: 0.95rem;
+    --fs-galeria-titulo: clamp(2.2rem, 4.5vw, 3.1rem);
+    --fs-galeria-intro: 1.25rem;
+    --fs-categoria-titulo: 1.8rem;
+    --fs-categoria-texto: 1.05rem;
+    --fs-foto-legenda: 1.02rem;
+    --fs-foto-codigo: 0.8rem;
+    --fs-principal-titulo: 2.3rem;
+    --fs-principal-texto: 1.15rem;
+    --fs-lightbox-legenda: 1.1rem;
 
-    --largura-galeria-intro: 560px;
-    --largura-lightbox: 820px;
-    --altura-lightbox-img: 64vh;
-    --altura-principal: 440px;
+    --largura-pagina: 1400px;
+    --largura-lightbox: 900px;
+    --altura-lightbox-img: 66vh;
+    --altura-principal: min(66vh, 560px);
+    --altura-linha: 240px;
 
-    --espaco-galeria-topo: 34px;
     --espaco-categoria: 60px;
-    --gap-galeria: 20px;
-    --pad-foto-info: 12px 14px 16px;
-    --pad-principal: 32px 28px;
+    --pad-principal: 34px 30px;
   }
 }
 
-/* ==========================================================
-   Notebook menor (telas até 1366px de largura)
-   ========================================================== */
+/* Notebook menor (até 1366px) */
 @media (max-width: 1366px) {
   :root {
-    --fs-galeria-rotulo: 0.68rem;
-    --fs-galeria-titulo: clamp(1.5rem, 3.5vw, 1.95rem);
-    --fs-galeria-intro: 0.92rem;
-    --fs-categoria-titulo: 1.35rem;
-    --fs-categoria-texto: 0.88rem;
-    --fs-foto-legenda: 0.9rem;
-    --fs-foto-codigo: 0.72rem;
-    --fs-principal-titulo: 1.65rem;
-    --fs-principal-texto: 0.95rem;
-    --fs-lightbox-legenda: 0.95rem;
+    --fs-galeria-titulo: clamp(2rem, 4vw, 2.7rem);
+    --fs-galeria-intro: 1.15rem;
+    --fs-categoria-titulo: 1.6rem;
+    --fs-categoria-texto: 1rem;
+    --fs-foto-legenda: 0.98rem;
+    --fs-principal-titulo: 2rem;
+    --fs-principal-texto: 1.08rem;
+    --fs-lightbox-legenda: 1.05rem;
 
-    --largura-galeria-intro: 520px;
-    --largura-lightbox: 740px;
-    --altura-lightbox-img: 60vh;
-    --altura-principal: 380px;
+    --largura-pagina: 1200px;
+    --largura-lightbox: 780px;
+    --altura-lightbox-img: 62vh;
+    --altura-principal: min(62vh, 470px);
+    --altura-linha: 220px;
 
-    --espaco-galeria-topo: 30px;
     --espaco-categoria: 52px;
-    --gap-galeria: 16px;
-    --pad-foto-info: 10px 12px 14px;
-    --pad-principal: 26px 24px;
+    --pad-principal: 28px 26px;
   }
 }
 
-/* ==========================================================
-   Tablet (telas até 1000px de largura)
-   Grade com 2 colunas; a foto em destaque ocupa a linha inteira.
-   ========================================================== */
+/* Tablet (até 1000px) */
 @media (max-width: 1000px) {
   :root {
-    --altura-principal: 340px;
-  }
-
-  .galeria-grade {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .card-destaque {
-    grid-column: span 2;
-    grid-row: span 1;
-  }
-
-  .card-destaque .foto-botao {
-    flex: none;
-    aspect-ratio: 16 / 10;
-    min-height: 0;
+    --altura-linha: 240px;
   }
 
   .foto-principal {
@@ -416,70 +461,62 @@
 
   .foto-principal .foto-botao {
     height: auto;
-    aspect-ratio: 16 / 10;
+    max-height: 70vh;
+  }
+
+  .foto-principal .foto-botao img {
+    max-height: 70vh;
   }
 
   .principal-info {
     border-left: 0;
-    border-top: 3px solid var(--cor-dourada);
+    border-top: 4px solid var(--cor-dourada);
   }
 }
 
-/* ==========================================================
-   Celular (telas até 650px de largura)
-   Duas fotos por linha; toque em uma foto para ampliar.
-   Vem por último para valer sobre os blocos acima.
-   ========================================================== */
+/* Celular (até 650px): duas fotos por linha */
 @media (max-width: 650px) {
   :root {
-    --fs-galeria-rotulo: 0.72rem;
-    --fs-galeria-titulo: 1.8rem;
-    --fs-galeria-intro: 1rem;
-    --fs-categoria-titulo: 1.35rem;
-    --fs-categoria-texto: 0.92rem;
-    --fs-foto-legenda: 0.8rem;
-    --fs-principal-titulo: 1.6rem;
-    --fs-principal-texto: 1rem;
-    --fs-lightbox-legenda: 1rem;
+    --fs-galeria-rotulo: 0.9rem;
+    --fs-galeria-titulo: 2.2rem;
+    --fs-galeria-intro: 1.2rem;
+    --fs-categoria-titulo: 1.6rem;
+    --fs-categoria-texto: 1.05rem;
+    --fs-foto-legenda: 0.88rem;
+    --fs-principal-titulo: 1.8rem;
+    --fs-principal-texto: 1.15rem;
+    --fs-lightbox-legenda: 1.1rem;
 
-    --espaco-galeria-topo: 28px;
-    --espaco-categoria: 44px;
-    --gap-galeria: 10px;
-    --pad-foto-info: 8px 10px 10px;
-    --pad-principal: 22px 20px 26px;
+    --altura-linha: 130px;
+    --gap-galeria: 8px;
+    --espaco-galeria-topo: 32px;
+    --espaco-categoria: 40px;
+    --pad-principal: 24px 20px 28px;
+  }
+
+  .conteudo {
+    padding: 0 12px;
   }
 
   .galeria {
-    margin-top: 0;
+    padding-top: 40px;
   }
 
   .galeria-nav {
-    margin-top: 32px;
+    margin: 36px 0 var(--espaco-categoria);
     gap: 10px;
   }
 
-  /* fotos quadradas, para caberem duas lado a lado */
-  .foto-botao {
-    aspect-ratio: 1 / 1;
+  .card-foto {
+    flex: calc(var(--prop) * 100) 1 calc(var(--prop) * var(--altura-linha));
+    max-width: 100%;
   }
 
-  .card-destaque .foto-botao {
-    aspect-ratio: 16 / 10;
+  .card-destaque {
+    flex: 1 1 100%;
+    max-width: 100%;
   }
 
-  .foto-info {
-    gap: 2px;
-  }
-
-  .foto-legenda {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    line-height: 1.25;
-  }
-
-  /* o código do arquivo aparece só na foto ampliada */
   .card-foto .foto-codigo {
     display: none;
   }
